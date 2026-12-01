@@ -35,11 +35,18 @@
 - "A1 non atteint" if: word count not respected, off-topic, a task missing, illegible.
 - Re-corrections of writing/speaking suspended from 1 Sept 2026 (back autumn 2027).
 
-## 3. Current state (v1.8, 2026-11-26)
-- Offline bank: **112 words (16–24 per category), 50 phrases (10–14 per category), 21 exam subjects (7 per task), 21 error-hunt texts (6 mistakes each)** (+ everything Gemini generates, cached per device).
+## 3. Current state (v1.9, 2026-12-01)
+- Offline bank: **112 words (16–24 per category), 50 phrases (10–14 per category), 23 exam subjects (8 Tâche 1, 7 Tâche 2, 8 Tâche 3), 23 error-hunt texts (6 mistakes each)** (+ everything Gemini generates, cached per device).
 - Exam ranges now follow the official table above (v1.0 had Tâche 3 at 90–110 words = would be "A1 non atteint").
 
 ## 4. Changelog
+### v1.9 — 2026-12-01
+- Owner request: 2 new exam subjects.
+  - `t1_premier_jour_travail` (Tâche 1, tu): reply to a friend, where you started working, your first day, colleagues, atmosphere. Model 57 words.
+  - `t3_saisons` (Tâche 3, forum): favourite / least favourite season and why. Model 73 words.
+- Each has EN/FR/RU titles + translations, 4 required points, and an error-hunt text (6 mistakes, all found in the model).
+- Tested on a blanked copy: both appear in the exam subject list (RU titles OK), error-hunt bank = 23 texts × 6 errors, no console errors.
+
 ### v1.8 — 2026-11-26
 - Owner hit "HTTP 429 … Generate content requests per day limit exceeded on Free Tier (limit 20)". Free Gemini keys allow ~20 requests **per model per day**; a full exam used 3, each retry / AI text 1 more.
 - **Full exam = 1 AI request** for all written tasks (`gradeEssaysTogether`, JSON keyed by tache1/2/3, 90 s per attempt, 3 min max). A task missing from the answer gets the yellow box + Retry (single-task request). Single "Grade" and Retry still use `gradeEssayText` (1 request). Prompt pieces shared (`AI_TASK_SPEC`, `aiReportJsonShape`, `localEssayReport`, `applyAiGrade`).
